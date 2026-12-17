@@ -10,7 +10,6 @@
     - 数据库系统[note]: Database_System/
     - 计算机网络[note]: Computer_Network/
     - 嵌入式系统[note]: Embedded_System/
-    - 物联网技术基础与应用开发[note]: IoT/
 {{ END_TOC }}
 
 ## 课程笔记
@@ -22,7 +21,7 @@
 ### <i class="fa-solid fa-cube"></i> 物联网技术基础与应用开发
 
 <div class="card file-block" markdown="1">
-<div class="file-icon"><img src="../../style/images/pdf.svg" style="height: 3em;"></div>
+<div class="file-icon"><img src="../style/images/pdf.svg" style="height: 3em;"></div>
 <div class="file-body">
 <div class="file-title">第一章 概述</div>
 <div class="file-meta">
@@ -36,7 +35,7 @@
 </div>
 
 <div class="card file-block" markdown="1">
-<div class="file-icon"><img src="../../style/images/pdf.svg" style="height: 3em;"></div>
+<div class="file-icon"><img src="../style/images/pdf.svg" style="height: 3em;"></div>
 <div class="file-body">
 <div class="file-title">第二章 硬件平台</div>
 <div class="file-meta">
@@ -50,7 +49,7 @@
 </div>
 
 <div class="card file-block" markdown="1">
-<div class="file-icon"><img src="../../style/images/pdf.svg" style="height: 3em;"></div>
+<div class="file-icon"><img src="../style/images/pdf.svg" style="height: 3em;"></div>
 <div class="file-body">
 <div class="file-title">第三章 OS</div>
 <div class="file-meta">
@@ -64,7 +63,7 @@
 </div>
 
 <div class="card file-block" markdown="1">
-<div class="file-icon"><img src="../../style/images/pdf.svg" style="height: 3em;"></div>
+<div class="file-icon"><img src="../style/images/pdf.svg" style="height: 3em;"></div>
 <div class="file-body">
 <div class="file-title">第四章 边缘智能</div>
 <div class="file-meta">
@@ -78,7 +77,7 @@
 </div>
 
 <div class="card file-block" markdown="1">
-<div class="file-icon"><img src="../../style/images/pdf.svg" style="height: 3em;"></div>
+<div class="file-icon"><img src="../style/images/pdf.svg" style="height: 3em;"></div>
 <div class="file-body">
 <div class="file-title">第五章 低功耗通信协议</div>
 <div class="file-meta">
@@ -92,7 +91,7 @@
 </div>
 
 <div class="card file-block" markdown="1">
-<div class="file-icon"><img src="../../style/images/pdf.svg" style="height: 3em;"></div>
+<div class="file-icon"><img src="../style/images/pdf.svg" style="height: 3em;"></div>
 <div class="file-body">
 <div class="file-title">第六章 云平台</div>
 <div class="file-meta">
@@ -106,7 +105,7 @@
 </div>
 
 <div class="card file-block" markdown="1">
-<div class="file-icon"><img src="../../style/images/pdf.svg" style="height: 3em;"></div>
+<div class="file-icon"><img src="../style/images/pdf.svg" style="height: 3em;"></div>
 <div class="file-body">
 <div class="file-title">第七章 云-端融合物联网软件开发</div>
 <div class="file-meta">
@@ -120,7 +119,7 @@
 </div>
 
 <div class="card file-block" markdown="1">
-<div class="file-icon"><img src="../../style/images/pdf.svg" style="height: 3em;"></div>
+<div class="file-icon"><img src="../style/images/pdf.svg" style="height: 3em;"></div>
 <div class="file-body">
 <div class="file-title">第八章 物联网安全</div>
 <div class="file-meta">
