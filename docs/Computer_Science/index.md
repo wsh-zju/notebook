@@ -9,8 +9,8 @@
     - 人工智能引论[note]: AI/
     - 数据库系统[note]: Database_System/
     - 计算机网络[note]: Computer_Network/
-    - 嵌入式系统[note]: 
-    - 物联网技术基础与应用开发[note]: IoT
+    - 嵌入式系统[note]: Embedded_System/
+    - 物联网技术基础与应用开发[note]: IoT/
 {{ END_TOC }}
 
 ## 课程笔记
