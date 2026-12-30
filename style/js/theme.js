@@ -2,6 +2,9 @@
 (() => {
     const root = document.documentElement;
     const key = "lucynotebook:theme";
+    const accentKey = "lucynotebook:accent";
+    const accents = { purple: "紫色", green: "绿色", pink: "粉色", sakura: "樱花", blue: "蓝色", orange: "橙色", black: "黑白" };
+    const currentAccent = () => Object.hasOwn(accents, root.dataset.notebookAccent) ? root.dataset.notebookAccent : "purple";
     const names = { mytheme: "MyTheme", flatpaper: "FlatPaper" };
     const current = () => root.dataset.notebookTheme === "flatpaper" ? "flatpaper" : "mytheme";
 
@@ -15,12 +18,28 @@
         button.setAttribute("aria-label", button.title);
     }
 
+    function updateAccent() {
+        const select = document.querySelector("#notebook-accent-select");
+        if (!select) return;
+        select.value = currentAccent();
+        select.parentElement.title = `切换配色：${accents[currentAccent()]}`;
+    }
+
+    function setAccent(accent, save = true) {
+        root.dataset.notebookAccent = Object.hasOwn(accents, accent) ? accent : "purple";
+        if (save) {
+            try { localStorage.setItem(accentKey, currentAccent()); } catch (_) {}
+        }
+        updateAccent();
+    }
+
     function setTheme(theme, save = true) {
         root.dataset.notebookTheme = theme === "flatpaper" ? "flatpaper" : "mytheme";
         if (save) {
             try { localStorage.setItem(key, current()); } catch (_) {}
         }
         updateButton();
+        updateAccent();
     }
 
     function mount() {
@@ -40,7 +59,19 @@
             if (anchor) anchor.after(button);
             else header.append(button);
         }
+        if (!header.querySelector("#notebook-accent-select")) {
+            const control = document.createElement("div");
+            control.className = "notebook-accent-control";
+            const select = document.createElement("select");
+            select.id = "notebook-accent-select";
+            select.setAttribute("aria-label", "FlatPaper 配色");
+            for (const [value, label] of Object.entries(accents)) select.add(new Option(label, value));
+            select.addEventListener("change", () => setAccent(select.value));
+            control.append(select);
+            header.querySelector("#notebook-theme-switcher").after(control);
+        }
         updateButton();
+        updateAccent();
     }
 
     mount();
@@ -49,5 +80,6 @@
     if (typeof document$ !== "undefined" && document$.subscribe) document$.subscribe(mount);
     window.addEventListener("storage", event => {
         if (event.key === key || event.key === null) setTheme(event.newValue, false);
+        if (event.key === accentKey || event.key === null) setAccent(event.newValue, false);
     });
 })();

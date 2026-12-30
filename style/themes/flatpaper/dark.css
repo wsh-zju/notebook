@@ -22,5 +22,11 @@ html[data-notebook-theme="flatpaper"] body[data-md-color-scheme="slate"] {
     --fp-code-number: #e8c065;
     --fp-code-function: #8dbbe5;
     --fp-code-comment: #aab0bd;
+    --fp-tape-yellow: rgba(214, 168, 80, .50);
+    --fp-tape-pink: rgba(196, 130, 118, .45);
+    --fp-tape-green: rgba(120, 168, 130, .50);
+    --fp-tape-blue: rgba(111, 169, 217, .42);
+    --fp-tape-stripes: repeating-linear-gradient(45deg, rgba(0, 0, 0, .15) 0 2px, transparent 2px 7px);
+    --fp-nav-stripes: repeating-linear-gradient(45deg, rgba(0, 0, 0, .15) 0 2px, transparent 2px 7px);
     color-scheme: dark;
 }

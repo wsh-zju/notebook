@@ -98,10 +98,14 @@
     <script>
     (function () {
         var theme = "mytheme";
+        var accent = "purple";
         try {
             if (localStorage.getItem("lucynotebook:theme") === "flatpaper") theme = "flatpaper";
+            var saved = localStorage.getItem("lucynotebook:accent");
+            if (["green", "pink", "purple", "sakura", "blue", "orange", "black"].indexOf(saved) !== -1) accent = saved;
         } catch (_) {}
         document.documentElement.dataset.notebookTheme = theme;
+        document.documentElement.dataset.notebookAccent = accent;
     })();
     </script>
 

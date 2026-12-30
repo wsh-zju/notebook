@@ -23,3 +23,53 @@
 @media screen and (max-width: 76.1875em) {
     .notebook-theme-name { display: none; }
 }
+
+/* Compact native color picker, visible only in FlatPaper. */
+.notebook-accent-control { display: none; }
+html[data-notebook-theme="flatpaper"] .notebook-accent-control {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.65rem;
+    color: var(--fp-ink);
+    cursor: pointer;
+}
+.notebook-accent-control::before {
+    content: "";
+    width: .85rem;
+    height: .85rem;
+    background: var(--fp-accent);
+    background-image: var(--fp-tape-stripes);
+    border: 1px solid var(--fp-dash);
+    border-radius: .15rem;
+    transform: rotate(-8deg);
+    pointer-events: none;
+}
+.notebook-accent-control::after {
+    content: "";
+    width: .25rem;
+    height: .25rem;
+    margin-left: .17rem;
+    border-inline-end: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-.08rem) rotate(45deg);
+    pointer-events: none;
+}
+.notebook-accent-control select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    color: var(--fp-ink);
+    background: var(--fp-paper);
+}
+.notebook-accent-control:focus-within {
+    outline: 2px solid var(--fp-accent-strong);
+    outline-offset: 2px;
+    border-radius: .2rem;
+}
