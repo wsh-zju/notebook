@@ -44,7 +44,7 @@
     
         <style>
         /* 隐藏内容区的重复标题 */
-        .md-content__inner h1:not(.hero-header h1) { display: none !important; }
+        .md-content__inner h1:not(.hero-header h1):not(.fp-home-welcome h1) { display: none !important; }
         .md-content__inner {
             padding-top: 0 !important;
         } 
@@ -5713,12 +5713,14 @@
                 
     
     
-        <div class="hero-header">
-            <div class="hero-title-group">
-                <h1>ヾ(＠^∇^＠)ノ</h1>
-                <p>Welcome to Lucy Wisteria's Notebook!</p>
-            </div>
-            <div class="hero-custom-container">
+        <div class="notebook-home">
+            <div class="mytheme-home-hero">
+                <div class="hero-header">
+                    <div class="hero-title-group">
+                        <h1>ヾ(＠^∇^＠)ノ</h1>
+                        <p>Welcome to Lucy Wisteria's Notebook!</p>
+                    </div>
+                    <div class="hero-custom-container">
     <nav class="hero-nav-links">
         <a href="weixin/" class="hero-link-item">
             <span class="twemoji">
@@ -5844,7 +5846,10 @@ function updateTime() {
     var d = Math.floor(diff / (24 * 3600 * 1000));
     var h = Math.floor(diff / (3600 * 1000) % 24);
     var m = Math.floor(diff / (60 * 1000) % 60);
-    document.getElementById("web-time-display").innerHTML = (y > 0 ? y + "年 " : "") + d + "天 " + h + "时 " + m + "分";
+    var targets = document.querySelectorAll("#web-time-display, [data-notebook-uptime]");
+    if (!targets.length) return;
+    var duration = (y > 0 ? y + "年 " : "") + d + "天 " + h + "时 " + m + "分";
+    targets.forEach(function (target) { target.textContent = duration; });
     setTimeout(updateTime, 60000);
 }
 updateTime();
@@ -5853,10 +5858,34 @@ function toggle_statistics() {
     document.getElementById("statistics-card").classList.toggle("is-active");
 }
 </script>
-        </div>
-    
-        
-    
+                </div>
+            </div>
+            <aside class="fp-home-profile fp-home-paper" aria-label="站点信息">
+    <img class="fp-home-avatar" src="style/images/logo.png" alt="Lucy Wisteria" width="100" height="100">
+    <div class="fp-home-author">Lucy Wisteria</div>
+    <p class="fp-home-role">Computer Sciences &amp; Engineering</p>
+    <p class="fp-home-bio">记录课程、科研与技术实践。</p>
+    <dl class="fp-home-stats" aria-label="站点统计">
+        <div><dt>页面</dt><dd>136</dd></div>
+        <div><dt>字数</dt><dd>252.2k</dd></div>
+        <div><dt>代码行</dt><dd>6.8k</dd></div>
+    </dl>
+    <nav class="fp-home-links" aria-label="相关链接">
+        <a href="https://github.com/wsh-zju/notebook"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
+        <a href="https://wsh-zju.github.io/blog/"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Blog</span></a>
+        <a href="weixin/"><i class="fa-brands fa-weixin" aria-hidden="true"></i><span>公众号</span></a>
+    </nav>
+    <div class="fp-home-uptime">已运行 <span data-notebook-uptime>—</span></div>
+</aside>
+            <div class="notebook-home-main">
+                <section class="fp-home-welcome fp-home-paper" aria-labelledby="fp-home-title">
+    <h1 id="fp-home-title"><span>欢迎来到我的笔记本</span></h1>
+    <p>Welcome to Lucy Wisteria's Notebook!</p>
+    <a class="fp-home-start" href="Computer_Science/">浏览课程笔记 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+</section>
+                <div class="notebook-home-directory">
+                    <h2 class="fp-home-directory-title"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> 笔记分类</h2>
+                    
                   
   
 
@@ -5919,6 +5948,10 @@ function toggle_statistics() {
 
 
                 
+                </div>
+            </div>
+        </div>
+    
 
     
 
