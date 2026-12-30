@@ -1,0 +1,96 @@
+/* Semantic sticky notes for both GitHub/Obsidian callouts and Material admonitions.
+ * The paper colors remain meaning-based and readable when the accent changes. */
+html[data-notebook-theme="flatpaper"] body[data-md-color-scheme="default"] {
+    --fp-note-info-bg: #e5eff7;
+    --fp-note-info-ink: #386b91;
+    --fp-note-tip-bg: #fcf2d7;
+    --fp-note-tip-ink: #85601c;
+    --fp-note-success-bg: #e3efdf;
+    --fp-note-success-ink: #426c4b;
+    --fp-note-important-bg: #ece4f6;
+    --fp-note-important-ink: #684b9b;
+    --fp-note-danger-bg: #f7e1de;
+    --fp-note-danger-ink: #a14945;
+}
+html[data-notebook-theme="flatpaper"] body[data-md-color-scheme="slate"] {
+    --fp-note-info-bg: #253747;
+    --fp-note-info-ink: #9ac6eb;
+    --fp-note-tip-bg: #423822;
+    --fp-note-tip-ink: #e8c065;
+    --fp-note-success-bg: #2b4033;
+    --fp-note-success-ink: #a3cfab;
+    --fp-note-important-bg: #383047;
+    --fp-note-important-ink: #c0a9f0;
+    --fp-note-danger-bg: #493033;
+    --fp-note-danger-ink: #f0aaa5;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset :is(.gfm-callout,.admonition,details:is(.note,.abstract,.info,.tip,.success,.question,.warning,.failure,.danger,.bug,.example,.quote,.important,.caution,.check,.done,.error,.cite)) {
+    --fp-note-bg: var(--fp-note-info-bg);
+    --fp-note-ink: var(--fp-note-info-ink);
+    --fp-note-tape: var(--fp-tape-blue);
+    position: relative;
+    background: var(--fp-note-bg);
+    color: var(--fp-ink);
+    border: 0;
+    border-radius: 5px;
+    box-shadow: none;
+    overflow-wrap: anywhere;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset :is(.gfm-callout-tip,.gfm-callout-warning,.admonition.tip,.admonition.warning,.admonition.question,details.tip,details.warning,details.question) {
+    --fp-note-bg: var(--fp-note-tip-bg);
+    --fp-note-ink: var(--fp-note-tip-ink);
+    --fp-note-tape: var(--fp-tape-yellow);
+}
+html[data-notebook-theme="flatpaper"] .md-typeset :is(.admonition.success,details.success,.admonition.check,details.check,.admonition.done,details.done) {
+    --fp-note-bg: var(--fp-note-success-bg);
+    --fp-note-ink: var(--fp-note-success-ink);
+    --fp-note-tape: var(--fp-tape-green);
+}
+html[data-notebook-theme="flatpaper"] .md-typeset :is(.gfm-callout-important,.admonition.important,.admonition.example,.admonition.abstract,details.important,details.example,details.abstract) {
+    --fp-note-bg: var(--fp-note-important-bg);
+    --fp-note-ink: var(--fp-note-important-ink);
+    --fp-note-tape: var(--fp-tape-pink);
+}
+html[data-notebook-theme="flatpaper"] .md-typeset :is(.gfm-callout-caution,.admonition.danger,.admonition.failure,.admonition.bug,.admonition.error,.admonition.caution,details.danger,details.failure,details.bug,details.error,details.caution) {
+    --fp-note-bg: var(--fp-note-danger-bg);
+    --fp-note-ink: var(--fp-note-danger-ink);
+    --fp-note-tape: var(--fp-tape-pink);
+}
+html[data-notebook-theme="flatpaper"] .md-typeset :is(.admonition.quote,.admonition.cite,details.quote,details.cite) {
+    --fp-note-bg: var(--fp-warm);
+    --fp-note-ink: var(--fp-soft);
+    --fp-note-tape: var(--fp-tape-yellow);
+}
+/* Keep native summary padding, icon masks and disclosure arrows intact. */
+html[data-notebook-theme="flatpaper"] .md-typeset :is(.admonition,details:is(.note,.abstract,.info,.tip,.success,.question,.warning,.failure,.danger,.bug,.example,.quote,.important,.caution,.check,.done,.error,.cite)) { padding-inline: .75rem; }
+html[data-notebook-theme="flatpaper"] .md-typeset :is(.admonition,details:is(.note,.abstract,.info,.tip,.success,.question,.warning,.failure,.danger,.bug,.example,.quote,.important,.caution,.check,.done,.error,.cite)) > :is(.admonition-title,summary) {
+    color: var(--fp-note-ink);
+    background: transparent;
+    border: 0;
+    margin-inline: -.75rem;
+    padding-top: .6rem;
+    padding-bottom: .25rem;
+    padding-right: 2.4rem;
+    font-weight: 700;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset :is(.admonition,details:is(.note,.abstract,.info,.tip,.success,.question,.warning,.failure,.danger,.bug,.example,.quote,.important,.caution,.check,.done,.error,.cite)) > :is(.admonition-title,summary)::before { background-color: var(--fp-note-ink); top: .6rem; }
+html[data-notebook-theme="flatpaper"] .md-typeset details:is(.note,.abstract,.info,.tip,.success,.question,.warning,.failure,.danger,.bug,.example,.quote,.important,.caution,.check,.done,.error,.cite) > summary::after { top: .6rem; }
+html[data-notebook-theme="flatpaper"] .md-typeset details:is(.note,.abstract,.info,.tip,.success,.question,.warning,.failure,.danger,.bug,.example,.quote,.important,.caution,.check,.done,.error,.cite):not([open]) > summary { padding-bottom: .6rem; }
+html[data-notebook-theme="flatpaper"] .md-typeset :is(.admonition,details:is(.note,.abstract,.info,.tip,.success,.question,.warning,.failure,.danger,.bug,.example,.quote,.important,.caution,.check,.done,.error,.cite)) > :is(.admonition-title,summary) + p { margin-top: .18rem; }
+html[data-notebook-theme="flatpaper"] .md-typeset .gfm-callout {
+    padding: .65rem .75rem;
+    border: 0;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .gfm-callout-title { color: var(--fp-note-ink); margin: 0 0 .3rem; padding-right: 1.65rem; gap: .4rem; }
+html[data-notebook-theme="flatpaper"] .md-typeset .gfm-callout-title + p { margin-top: 0; }
+html[data-notebook-theme="flatpaper"] .md-typeset :is(.gfm-callout,.admonition)::after {
+    content: "";
+    position: absolute;
+    top: -.24rem;
+    right: .45rem;
+    width: 1.9rem;
+    height: .55rem;
+    background: var(--fp-note-tape) var(--fp-tape-stripes);
+    transform: rotate(4deg);
+    pointer-events: none;
+}

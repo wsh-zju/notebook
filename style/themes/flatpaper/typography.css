@@ -1,0 +1,21 @@
+/* Paper-marker headings. IDs, auto-numbering and Material permalinks stay unchanged. */
+html[data-notebook-theme="flatpaper"] .md-content__inner:not(:has(> .notebook-home)) > :is(h1,h2,h3) .fp-heading-text {
+    background: linear-gradient(transparent 66%, var(--fp-accent-soft) 66%, var(--fp-accent-soft) 94%, transparent 94%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding-inline: .08em;
+    overflow-wrap: anywhere;
+}
+html[data-notebook-theme="flatpaper"] .md-content__inner:not(:has(> .notebook-home)) > h1 {
+    padding-bottom: .55rem;
+    border-bottom: 2px dashed var(--fp-dash);
+    font-weight: 800;
+}
+html[data-notebook-theme="flatpaper"] .md-content__inner:not(:has(> .notebook-home)) > h2 {
+    padding-bottom: .35rem;
+    border-bottom: 1px dashed var(--fp-dash);
+    font-weight: 700;
+}
+html[data-notebook-theme="flatpaper"] .md-content__inner:not(:has(> .notebook-home)) > h3 .fp-heading-text {
+    background: linear-gradient(transparent 72%, var(--fp-accent-soft) 72%, var(--fp-accent-soft) 93%, transparent 93%);
+}
