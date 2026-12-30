@@ -1,0 +1,109 @@
+/* FlatPaper's signature washi tape, adapted from _layout/tape.styl (MIT).
+ * Decorative only: no click interception, layout replacement or image assets. */
+html[data-notebook-theme="flatpaper"] :is(.hero-header,.home-card,.card,.md-content__inner) {
+    position: relative;
+}
+html[data-notebook-theme="flatpaper"] .home-card { overflow: visible; }
+html[data-notebook-theme="flatpaper"] :is(.hero-header,.home-card,.card,.md-content__inner)::before,
+html[data-notebook-theme="flatpaper"] .md-header::after {
+    content: "";
+    position: absolute;
+    top: -.38rem;
+    right: 1rem;
+    width: 3rem;
+    height: .85rem;
+    z-index: 2;
+    pointer-events: none;
+    background-color: var(--fp-tape-yellow);
+    background-image: var(--fp-tape-stripes);
+    filter: saturate(.88);
+    transform: rotate(5deg);
+}
+/* The fixed header starts at the viewport edge, so its tape sits just inside it. */
+html[data-notebook-theme="flatpaper"] .md-header::after {
+    top: 0;
+    left: 25%;
+    right: auto;
+    width: 2.6rem;
+    height: .48rem;
+    transform: translateX(-50%) rotate(2deg);
+}
+html[data-notebook-theme="flatpaper"] .md-content__inner::before {
+    right: 17%;
+    background-color: var(--fp-tape-pink);
+    transform: rotate(-2deg);
+}
+/* Avoid stacking tape on the outer sheet and home hero. */
+html[data-notebook-theme="flatpaper"] .md-content__inner:has(.hero-header)::before { display: none; }
+html[data-notebook-theme="flatpaper"] .hero-header::before {
+    left: 50%;
+    right: auto;
+    width: 3.9rem;
+    background-color: var(--fp-tape-pink);
+    transform: translateX(-50%) rotate(-2deg);
+}
+html[data-notebook-theme="flatpaper"] .home-card:nth-child(3n+1)::before {
+    left: .3rem;
+    right: auto;
+    top: .2rem;
+    width: 2.6rem;
+    height: .72rem;
+    background-color: var(--fp-tape-blue);
+    transform: translateX(-20%) rotate(-36deg);
+}
+html[data-notebook-theme="flatpaper"] .home-card:nth-child(3n+2)::before {
+    left: 50%;
+    right: auto;
+    background-color: var(--fp-tape-yellow);
+    transform: translateX(-50%) rotate(-3deg);
+}
+html[data-notebook-theme="flatpaper"] .home-card:nth-child(3n)::before { background-color: var(--fp-tape-pink); }
+html[data-notebook-theme="flatpaper"] .card::before { width: 2.5rem; height: .7rem; background-color: var(--fp-tape-green); }
+/* Index cards clip their contents, so use a small tape within the top edge. */
+html[data-notebook-theme="flatpaper"] .index-item-wrapper { position: relative; }
+html[data-notebook-theme="flatpaper"] .index-item-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: .85rem;
+    width: 2.4rem;
+    height: .45rem;
+    background: var(--fp-tape-pink) var(--fp-tape-stripes);
+    transform: rotate(3deg);
+    pointer-events: none;
+    z-index: 2;
+}
+/* Keep Material's scroll/positioning behavior, decorate desktop navigation sheets. */
+@media screen and (min-width: 76.25em) {
+    html[data-notebook-theme="flatpaper"] .md-sidebar__inner {
+        position: relative;
+        padding-top: .75rem;
+        background: var(--fp-paper);
+        border-radius: 4px;
+        box-shadow: var(--fp-shadow);
+    }
+    html[data-notebook-theme="flatpaper"] .md-sidebar__inner::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 2.5rem;
+        height: .65rem;
+        background: var(--fp-tape-blue) var(--fp-tape-stripes);
+        transform: translateX(-50%) rotate(-3deg);
+        pointer-events: none;
+        z-index: 2;
+    }
+    html[data-notebook-theme="flatpaper"] .md-sidebar--secondary .md-sidebar__inner::before { background-color: var(--fp-tape-pink); transform: translateX(-50%) rotate(4deg); }
+}
+/* Active/hovered top navigation looks like the original tinted tape marker. */
+html[data-notebook-theme="flatpaper"] .md-tabs__link:is(.md-tabs__link--active,:hover),
+html[data-notebook-theme="flatpaper"] .md-tabs__item--active .md-tabs__link {
+    background-color: var(--fp-accent-soft);
+    background-image: var(--fp-nav-stripes);
+    border-radius: 2px 5px 3px 4px;
+    outline: .15rem solid var(--fp-accent-soft);
+    color: var(--fp-accent-strong);
+    opacity: 1;
+}
+html[data-notebook-theme="flatpaper"] .enter-btn { background-image: var(--fp-nav-stripes); }
