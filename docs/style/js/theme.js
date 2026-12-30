@@ -33,6 +33,28 @@
         updateAccent();
     }
 
+    // Keep heading IDs, inline Markdown, MathJax nodes and Material permalink links intact.
+    function syncHeadingStyle() {
+        const article = document.querySelector(".md-content__inner");
+        if (!article || article.querySelector(".notebook-home")) return;
+        for (const heading of article.querySelectorAll(":scope > h1, :scope > h2, :scope > h3")) {
+            const wrapper = heading.querySelector(":scope > .fp-heading-text");
+            if (current() !== "flatpaper") {
+                if (wrapper) wrapper.replaceWith(...wrapper.childNodes);
+                continue;
+            }
+            if (wrapper) continue;
+            const nodes = Array.from(heading.childNodes).filter(node =>
+                !(node.nodeType === Node.ELEMENT_NODE && node.matches(".headerlink"))
+            );
+            if (!nodes.length) continue;
+            const text = document.createElement("span");
+            text.className = "fp-heading-text";
+            heading.insertBefore(text, nodes[0]);
+            text.append(...nodes);
+        }
+    }
+
     function setTheme(theme, save = true) {
         root.dataset.notebookTheme = theme === "flatpaper" ? "flatpaper" : "mytheme";
         if (save) {
@@ -40,6 +62,7 @@
         }
         updateButton();
         updateAccent();
+        syncHeadingStyle();
     }
 
     function mount() {
@@ -72,6 +95,7 @@
         }
         updateButton();
         updateAccent();
+        syncHeadingStyle();
     }
 
     mount();
