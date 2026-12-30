@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../style/images/favicon_io/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -64,15 +64,15 @@
     
       <link rel="stylesheet" href="../../style/css/callouts.css">
     
-      <link rel="stylesheet" href="../../style/css/home_card.css">
+      <link rel="stylesheet" href="../../style/themes/mytheme/home_card.css">
     
-      <link rel="stylesheet" href="../../style/css/custom.css">
+      <link rel="stylesheet" href="../../style/themes/mytheme/custom.css">
     
-      <link rel="stylesheet" href="../../style/css/card.css">
+      <link rel="stylesheet" href="../../style/themes/mytheme/card.css">
     
-      <link rel="stylesheet" href="../../style/css/flink.css">
+      <link rel="stylesheet" href="../../style/themes/mytheme/flink.css">
     
-      <link rel="stylesheet" href="../../style/css/toc_extra.css">
+      <link rel="stylesheet" href="../../style/themes/mytheme/toc_extra.css">
     
       <link rel="stylesheet" href="../../style/css/svg_extra.css">
     
@@ -80,18 +80,33 @@
     
       <link rel="stylesheet" href="../../style/css/riscv.css">
     
-      <link rel="stylesheet" href="../../style/css/search.css">
+      <link rel="stylesheet" href="../../style/themes/mytheme/search.css">
     
       <link rel="stylesheet" href="../../style/css/weixin.css">
     
       <link rel="stylesheet" href="../../style/css/ppt.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+      <link rel="stylesheet" href="../../style/themes/flatpaper/theme.css">
+    
+      <link rel="stylesheet" href="../../style/css/theme-switcher.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
+    
+    <script>
+    (function () {
+        var theme = "mytheme";
+        try {
+            if (localStorage.getItem("lucynotebook:theme") === "flatpaper") theme = "flatpaper";
+        } catch (_) {}
+        document.documentElement.dataset.notebookTheme = theme;
+    })();
+    </script>
+
   </head>
   
   
@@ -6808,14 +6823,14 @@ P(X = x)
 </ul>
 </li>
 <li>
-<p>*<em>A<em>搜索算法</em></em></p>
+<p><strong>A*搜索算法</strong></p>
 <ul>
 <li><strong>路径代价函数</strong> <span class="arithmatex">\(g(n)\)</span>：<strong>起始结点</strong>到结点 <span class="arithmatex">\(n\)</span> 的当前最小代价</li>
 <li><strong>评价函数</strong> <span class="arithmatex">\(f(n)=g(n)+h(n)\)</span></li>
 <li>值得注意的是，每次从边缘结点集合中所扩展的结点<strong>并非总是当前结点的相邻后继结点</strong></li>
 <li><strong>性能分析</strong>：<ul>
 <li>A*算法的完备性和最优性取决于<strong>搜索问题和启发函数的性质</strong><ul>
-<li>如果所求解问题和启发函数满足以下条件，则**A<em>算法是完备的</em>*<ul>
+<li>如果所求解问题和启发函数满足以下条件，则<strong>A*算法是完备的</strong><ul>
 <li>搜索树中分支数量是<strong>有限的</strong>，即每个结点的<strong>后继结点数量</strong>是有限的</li>
 <li>单步代价的下界是<strong>正数</strong></li>
 <li>启发函数<strong>有下界</strong></li>
@@ -7691,6 +7706,8 @@ Gain(D,A)=E(D)-∑_{i=1}^n\frac{|D_i |}{|D|} E(D_i)
         <script src="../../style/js/mathjax.js"></script>
       
         <script src="../../style/js/cards.js"></script>
+      
+        <script src="../../style/js/theme.js"></script>
       
     
     <script>
