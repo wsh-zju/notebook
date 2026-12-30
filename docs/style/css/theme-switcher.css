@@ -1,0 +1,25 @@
+.notebook-theme-switcher {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: .25rem;
+    color: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.notebook-theme-switcher svg {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+.notebook-theme-name {
+    font-size: .55rem;
+    line-height: 1;
+}
+.notebook-theme-switcher:focus-visible {
+    outline: 2px solid var(--md-accent-fg-color);
+    outline-offset: 2px;
+    border-radius: .2rem;
+}
+@media screen and (max-width: 76.1875em) {
+    .notebook-theme-name { display: none; }
+}

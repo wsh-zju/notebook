@@ -1,0 +1,9 @@
+/* FlatPaper v0.4.0 (Aroes, MIT), adapted to MkDocs Material.
+ * See LICENSE.txt. Palette uses Lucy's blog purple accent.
+ * The existing MyTheme styles supply the shared notebook layout and widgets.
+ * Every override is scoped to FlatPaper; no Material palette or layout replacement.
+ */
+@import url('https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap');
+@import url('./light.css');
+@import url('./dark.css');
+@import url('./components.css');

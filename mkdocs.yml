@@ -140,23 +140,26 @@ extra_css:
   - https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css     # FontAwesome 
   - style/css/tasklist.css
   - style/css/callouts.css
-  - style/css/home_card.css
-  - style/css/custom.css
-  - style/css/card.css
-  - style/css/flink.css
-  - style/css/toc_extra.css
+  - style/themes/mytheme/home_card.css
+  - style/themes/mytheme/custom.css
+  - style/themes/mytheme/card.css
+  - style/themes/mytheme/flink.css
+  - style/themes/mytheme/toc_extra.css
   - style/css/svg_extra.css
   - style/css/counter.css
   #- style/css/english.css
   - style/css/riscv.css
-  - style/css/search.css
+  - style/themes/mytheme/search.css
   - style/css/weixin.css
   - style/css/ppt.css
+  - style/themes/flatpaper/theme.css
+  - style/css/theme-switcher.css
 
 extra_javascript:
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
   - style/js/mathjax.js
   - style/js/cards.js
+  - style/js/theme.js
   
 nav:
   - 首页: 

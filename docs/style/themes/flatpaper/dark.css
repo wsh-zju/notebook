@@ -1,0 +1,26 @@
+/* FlatPaper dark paper + the blog's purple accent. */
+html[data-notebook-theme="flatpaper"] body[data-md-color-scheme="slate"] {
+    --fp-bg: #15171c;
+    --fp-paper: #1d2027;
+    --fp-solid: #232732;
+    --fp-warm: #272b34;
+    --fp-ink: #e6e8ee;
+    --fp-soft: #aab0bd;
+    --fp-muted: #9298a6;
+    --fp-line: rgba(225, 230, 245, .12);
+    --fp-dash: rgba(225, 230, 245, .22);
+    --fp-accent: #9d82d7;
+    --fp-accent-strong: #c0a9f0;
+    --fp-accent-soft: #3c3150;
+    --fp-accent-muted: #b397e4;
+    --fp-shadow: 0 4px 14px rgba(0, 0, 0, .20);
+    --fp-hover-shadow: 0 10px 22px rgba(0, 0, 0, .26);
+    --fp-grid: rgba(255, 255, 255, .018);
+    --fp-code: #272b34;
+    --fp-code-keyword: #c0a9f0;
+    --fp-code-string: #94c89a;
+    --fp-code-number: #e8c065;
+    --fp-code-function: #8dbbe5;
+    --fp-code-comment: #aab0bd;
+    color-scheme: dark;
+}

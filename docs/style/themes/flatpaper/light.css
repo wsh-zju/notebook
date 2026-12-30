@@ -1,0 +1,26 @@
+/* Paper and purple design tokens from FlatPaper's var.styl. */
+html[data-notebook-theme="flatpaper"] body[data-md-color-scheme="default"] {
+    --fp-bg: #f7f3e9;
+    --fp-paper: #fffdf6;
+    --fp-solid: #ffffff;
+    --fp-warm: #f8f2e2;
+    --fp-ink: #2c3531;
+    --fp-soft: #4a5751;
+    --fp-muted: #8a8678;
+    --fp-line: #ece3d0;
+    --fp-dash: #ddd0b5;
+    --fp-accent: #7b5fb4;
+    --fp-accent-strong: #5b438f;
+    --fp-accent-soft: #e5dcf5;
+    --fp-accent-muted: #a58bd3;
+    --fp-shadow: 0 4px 14px rgba(82, 64, 38, .08);
+    --fp-hover-shadow: 0 10px 22px rgba(82, 64, 38, .13);
+    --fp-grid: rgba(70, 50, 30, .025);
+    --fp-code: #f8f2e2;
+    --fp-code-keyword: #7654a6;
+    --fp-code-string: #40784e;
+    --fp-code-number: #93681e;
+    --fp-code-function: #396b9e;
+    --fp-code-comment: #767365;
+    color-scheme: light;
+}

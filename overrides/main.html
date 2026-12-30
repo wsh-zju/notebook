@@ -1,5 +1,19 @@
 {% extends "base.html" %}
 
+{# Apply the saved visual theme before the first paint; Material still owns its palette. #}
+{% block extrahead %}
+    {{ super() }}
+    <script>
+    (function () {
+        var theme = "mytheme";
+        try {
+            if (localStorage.getItem("lucynotebook:theme") === "flatpaper") theme = "flatpaper";
+        } catch (_) {}
+        document.documentElement.dataset.notebookTheme = theme;
+    })();
+    </script>
+{% endblock %}
+
 {% block styles %}
     {{ super() }}
     {% if page.url == "" or page.url == "index.html" %}
@@ -11,14 +25,14 @@
         } 
         /* --- H1 渐变色设置 --- */
         /* 白天模式 */
-        [data-md-color-scheme="default"] .md-typeset h1 {
+        html:not([data-notebook-theme="flatpaper"]) [data-md-color-scheme="default"] .md-typeset h1 {
             background: linear-gradient(45deg, #4ca1af, #7b4397);
             -webkit-background-clip: text; /* 将背景裁剪到文字 */
             -webkit-text-fill-color: transparent; /* 填色透明化 */
             display: table; /* 确保渐变范围仅限文字长度 */
         }
         /* 黑夜模式 */
-        [data-md-color-scheme="slate"] .md-typeset h1 {
+        html:not([data-notebook-theme="flatpaper"]) [data-md-color-scheme="slate"] .md-typeset h1 {
             background: linear-gradient(45deg, #cfdef3, #e0eafc);
             -webkit-background-clip: text; 
             -webkit-text-fill-color: transparent;
@@ -26,7 +40,7 @@
         }
         /* 适配移动端和特殊情况：防止某些浏览器裁剪失效 */
         @supports not (-webkit-background-clip: text) {
-            .md-typeset h1 {
+            html:not([data-notebook-theme="flatpaper"]) .md-typeset h1 {
                 -webkit-text-fill-color: currentColor;
                 background: none;
                 color: var(--md-typeset-color);
