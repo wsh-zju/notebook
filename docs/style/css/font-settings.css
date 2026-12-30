@@ -1,0 +1,153 @@
+/* Locally hosted OFL fonts: the browser requests only the faces in use. */
+@font-face {
+    font-family: "Edu NSW ACT Foundation";
+    src: url("../fonts/edu-nsw-act-foundation.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Edu VIC WA NT Beginner";
+    src: url("../fonts/edu-vic-wa-nt-beginner.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Andika";
+    src: url("../fonts/andika-regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Andika";
+    src: url("../fonts/andika-bold.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Andika";
+    src: url("../fonts/andika-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Andika";
+    src: url("../fonts/andika-bold-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+}
+
+/* One compact toolbar button for both themes. The native dialog escapes the sticky header. */
+.notebook-font-switcher {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.55rem;
+    min-width: 1.55rem;
+    height: 1.55rem;
+    padding: 0;
+    margin: 0 .18rem;
+    color: inherit;
+    border-radius: .3rem;
+    font: 600 .85rem/1 Georgia, serif;
+    cursor: pointer;
+}
+.notebook-font-switcher:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+.notebook-font-switcher:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }
+html[data-notebook-theme="flatpaper"] .notebook-font-switcher:hover { background: var(--fp-warm); }
+
+.notebook-font-dialog {
+    --font-panel: var(--fp-paper, var(--md-default-bg-color));
+    --font-warm: var(--fp-warm, var(--md-default-bg-color--light));
+    --font-line: var(--fp-line, var(--md-default-fg-color--lightest));
+    --font-ink: var(--fp-ink, var(--md-default-fg-color));
+    --font-soft: var(--fp-soft, var(--md-default-fg-color--light));
+    --font-accent: var(--fp-link-ink, var(--md-accent-fg-color));
+    --font-active: var(--fp-accent-soft, var(--md-default-fg-color--lightest));
+    box-sizing: border-box;
+    inset: 0;
+    position: fixed;
+    margin: auto;
+    width: min(19rem, calc(100vw - 1.8rem));
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    padding: 1rem 1.1rem;
+    color: var(--font-ink);
+    background: var(--font-panel);
+    border: 1px solid var(--font-line);
+    border-radius: .55rem;
+    box-shadow: 0 .5rem 1.8rem #0003;
+    font-family: var(--md-text-font-family);
+    line-height: 1.6;
+}
+.notebook-font-dialog:not([open]) { display: none; }
+.notebook-font-dialog[open] { display: block; }
+.notebook-font-dialog::backdrop { background: #17150f55; }
+.notebook-font-heading, .notebook-font-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+.notebook-font-heading h2 { font: inherit; font-size: .95rem; font-weight: 700; margin: 0; }
+.notebook-font-close { font: 1.2rem/1 sans-serif; color: var(--font-soft); padding: .18rem; cursor: pointer; }
+.notebook-font-fields { display: grid; gap: .65rem; margin-block: .8rem; }
+.notebook-font-fields label { display: grid; gap: .22rem; font-size: .66rem; color: var(--font-soft); }
+.notebook-font-fields select {
+    box-sizing: border-box;
+    appearance: auto;
+    width: 100%;
+    min-width: 0;
+    padding: .4rem .5rem;
+    background: var(--font-panel);
+    color: var(--font-ink);
+    border: 1px solid var(--font-line);
+    border-radius: .25rem;
+    font: inherit;
+    font-size: .72rem;
+    cursor: pointer;
+}
+.notebook-font-dialog :is(button, select):focus-visible { outline: 2px solid var(--font-accent); outline-offset: 2px; }
+.notebook-font-preview {
+    border: 1px dashed var(--font-line);
+    border-radius: .25rem;
+    background: var(--font-warm);
+    padding: .65rem;
+    margin-bottom: .85rem;
+    overflow-wrap: anywhere;
+    font-size: .77rem;
+}
+.notebook-font-preview code {
+    display: block;
+    margin-top: .3rem;
+    font-family: var(--md-code-font-family);
+    font-size: .64rem;
+    color: var(--font-accent);
+    white-space: pre-wrap;
+}
+.notebook-font-actions button {
+    border: 1px solid var(--font-line);
+    border-radius: .25rem;
+    padding: .32rem .65rem;
+    font: inherit;
+    font-size: .67rem;
+    color: var(--font-ink);
+    cursor: pointer;
+}
+.notebook-font-actions button:hover { background: var(--font-warm); }
+.notebook-font-actions .notebook-font-done { background: var(--font-active); color: var(--font-accent); border-color: var(--font-accent); }
+
+.notebook-font-status {
+    font-size: .64rem;
+    color: var(--font-soft);
+    margin: -.35rem 0 .6rem;
+    overflow-wrap: anywhere;
+}
+.notebook-font-status[hidden] { display: none; }
+.notebook-font-status[data-state="failed"] { color: var(--md-accent-fg-color); }

@@ -135,8 +135,6 @@ hooks:
 
 extra_css:
   - https://cdn.tonycrane.cc/utils/katex.min.css
-  - https://npm.elemecdn.com/lxgw-wenkai-screen-webfont@1.1.0/style.css
-  - https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap
   - https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css     # FontAwesome 
   - style/css/tasklist.css
   - style/css/callouts.css
@@ -154,6 +152,7 @@ extra_css:
   - style/css/ppt.css
   - style/themes/flatpaper/theme.css
   - style/css/theme-switcher.css
+  - style/css/font-settings.css
 
 extra_javascript:
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js

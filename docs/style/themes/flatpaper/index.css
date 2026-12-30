@@ -1,0 +1,184 @@
+/* Generated course indexes (hooks/templates/toc.html).
+ * Responsive paper list: section headings, note type, reading stats, dates. */
+html[data-notebook-theme="flatpaper"] body[data-md-color-scheme] .index-item-wrapper {
+    container-type: inline-size;
+    border-radius: var(--fp-panel-radius);
+    box-shadow: none;
+    margin-block: .8rem 1.2rem;
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper::before {
+    display: none;
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper > .title-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .35rem;
+    padding: .4rem .65rem;
+    border: 0;
+    border-block: 1px solid var(--fp-line);
+    border-radius: 0;
+    color: var(--fp-ink);
+    background: var(--fp-warm);
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper > .title-wrapper:first-child {
+    border-top: 0;
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper > .title-wrapper button {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: .2rem;
+    color: var(--fp-ink);
+    text-align: start;
+    font-weight: 700;
+    font-size: .77rem;
+    line-height: 1.45;
+    padding: .18rem .3rem;
+    border-radius: .2rem;
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper > .title-wrapper button > .twemoji {
+    color: var(--fp-link-ink);
+    flex: 0 0 auto;
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper > .title-wrapper button svg {
+    transition: transform .18s;
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper > .title-wrapper button:hover,
+html[data-notebook-theme="flatpaper"] .index-item-wrapper > .title-wrapper a:hover {
+    color: var(--fp-link-ink);
+    background: var(--fp-accent-soft);
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper > .title-wrapper a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: .2rem;
+    padding: .2rem;
+    color: var(--fp-soft);
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper > .content-item-wrapper {
+    list-style: none;
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper > .content-item-wrapper > li {
+    display: grid;
+    grid-template:
+        "primary metadata actions" auto
+        "main-content metadata actions" auto
+        / minmax(0,1fr) minmax(0,auto) minmax(4.1rem,auto);
+    column-gap: .5rem;
+    row-gap: .08rem;
+    align-items: center;
+    padding: .52rem .75rem;
+    border-color: var(--fp-line);
+    min-width: 0;
+    transition: background-color .16s;
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper > .content-item-wrapper > li:hover {
+    background: color-mix(in srgb, var(--fp-accent-soft) 25%, var(--fp-paper));
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper .item-status { display: none; }
+html[data-notebook-theme="flatpaper"] .index-item-wrapper .item-primary {
+    padding: 0;
+    min-width: 0;
+    font-size: .72rem;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper .item-primary a {
+    color: var(--fp-ink);
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper .item-primary a:hover {
+    color: var(--fp-link-ink);
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper .item-main-content {
+    color: var(--fp-soft);
+    opacity: 1;
+    margin: 0;
+    padding: 0;
+    font-size: .57rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper .item-main-content .twemoji {
+    color: var(--fp-muted);
+    margin-inline-start: .15rem;
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper .item-main-content .twemoji:first-child {
+    margin-inline-start: 0;
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper .item-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .22rem;
+    padding: 0;
+    min-width: 0;
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper :is(.item-actions,.item-lock) {
+    justify-content: flex-end;
+    text-align: end;
+    color: var(--fp-muted);
+    padding: 0;
+    font-size: .57rem;
+    font-variant-numeric: tabular-nums;
+    white-space: normal;
+}
+html[data-notebook-theme="flatpaper"] .index-item-wrapper .item-lock {
+    color: var(--fp-note-danger-ink);
+}
+
+/* Semantic labels shared by course rows and download cards. Keep text visible on phones. */
+html[data-notebook-theme="flatpaper"] .md-typeset :is(.note-tag,.lab-tag,.exercise-tag) {
+    --fp-tag-bg: var(--fp-note-tip-bg);
+    --fp-tag-ink: var(--fp-note-tip-ink);
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    padding: .06rem .25rem;
+    margin-inline: 0;
+    border: 1px solid color-mix(in srgb, var(--fp-tag-ink) 25%, var(--fp-tag-bg));
+    border-radius: .2rem;
+    background: color-mix(in srgb, var(--fp-tag-bg) 70%, var(--fp-paper));
+    color: var(--fp-tag-ink);
+    font-size: .55rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    vertical-align: .06em;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .lab-tag {
+    --fp-tag-bg: var(--fp-note-info-bg);
+    --fp-tag-ink: var(--fp-note-info-ink);
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .exercise-tag {
+    --fp-tag-bg: var(--fp-note-important-bg);
+    --fp-tag-ink: var(--fp-note-important-ink);
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .note-tag::before { content: "课程笔记"; }
+html[data-notebook-theme="flatpaper"] .md-typeset .lab-tag::before { content: "实验报告"; }
+html[data-notebook-theme="flatpaper"] .md-typeset .exercise-tag::before { content: "习题解答"; }
+
+@container (max-width: 25rem) {
+    html[data-notebook-theme="flatpaper"] .index-item-wrapper > .content-item-wrapper > li {
+        grid-template:
+            "primary primary" auto
+            "main-content main-content" auto
+            "metadata actions" auto
+            / minmax(0,1fr) auto;
+        row-gap: .16rem;
+        padding: .48rem .6rem;
+    }
+    html[data-notebook-theme="flatpaper"] .index-item-wrapper .item-metadata:not(:has(span)) {
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html[data-notebook-theme="flatpaper"] .index-item-wrapper :is(button svg, li) {
+        transition: none;
+    }
+}

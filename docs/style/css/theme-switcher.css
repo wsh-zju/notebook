@@ -8,6 +8,8 @@
     white-space: nowrap;
 }
 .notebook-theme-switcher svg {
+    fill: none;
+    flex-shrink: 0;
     width: 1.2rem;
     height: 1.2rem;
 }
@@ -68,8 +70,50 @@ html[data-notebook-theme="flatpaper"] .notebook-accent-control {
     color: var(--fp-ink);
     background: var(--fp-paper);
 }
-.notebook-accent-control:focus-within {
+.notebook-accent-control:has(select:focus-visible) {
     outline: 2px solid var(--fp-accent-strong);
     outline-offset: 2px;
     border-radius: .2rem;
+}
+
+/* FlatPaper toolbar: align the three appearance controls and keep their decoration subtle. */
+html[data-notebook-theme="flatpaper"] .md-header__inner .notebook-theme-switcher {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 .12rem;
+    padding: .3rem .35rem;
+    gap: .22rem;
+    border-radius: .3rem;
+}
+html[data-notebook-theme="flatpaper"] .notebook-theme-switcher svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+}
+html[data-notebook-theme="flatpaper"] .notebook-theme-name {
+    font-size: .58rem;
+    color: var(--fp-soft);
+}
+html[data-notebook-theme="flatpaper"] .notebook-accent-control {
+    width: 1.4rem;
+    height: 1.55rem;
+    margin-inline-end: .25rem;
+    border-radius: .3rem;
+}
+html[data-notebook-theme="flatpaper"] .notebook-accent-control::before {
+    width: .68rem;
+    height: .68rem;
+    border-radius: 50%;
+    border: 0;
+    background-image: none;
+    transform: none;
+}
+html[data-notebook-theme="flatpaper"] .notebook-accent-control::after {
+    width: .22rem;
+    height: .22rem;
+    margin-inline-start: .16rem;
+    opacity: .7;
+}
+html[data-notebook-theme="flatpaper"] :is(.notebook-theme-switcher, .notebook-accent-control):hover {
+    background: var(--fp-warm);
 }

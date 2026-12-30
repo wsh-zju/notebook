@@ -29,10 +29,11 @@ html[data-notebook-theme="flatpaper"] .md-typeset :is(.gfm-callout,.admonition,d
     --fp-note-ink: var(--fp-note-info-ink);
     --fp-note-tape: var(--fp-tape-blue);
     position: relative;
-    background: var(--fp-note-bg);
+    background: color-mix(in srgb, var(--fp-note-bg) 68%, var(--fp-paper));
     color: var(--fp-ink);
-    border: 0;
-    border-radius: 5px;
+    border: 1px solid color-mix(in srgb, var(--fp-note-ink) 27%, var(--fp-note-bg));
+    border-inline-start: .15rem solid var(--fp-note-ink);
+    border-radius: .3rem;
     box-shadow: none;
     overflow-wrap: anywhere;
 }
@@ -78,19 +79,12 @@ html[data-notebook-theme="flatpaper"] .md-typeset details:is(.note,.abstract,.in
 html[data-notebook-theme="flatpaper"] .md-typeset details:is(.note,.abstract,.info,.tip,.success,.question,.warning,.failure,.danger,.bug,.example,.quote,.important,.caution,.check,.done,.error,.cite):not([open]) > summary { padding-bottom: .6rem; }
 html[data-notebook-theme="flatpaper"] .md-typeset :is(.admonition,details:is(.note,.abstract,.info,.tip,.success,.question,.warning,.failure,.danger,.bug,.example,.quote,.important,.caution,.check,.done,.error,.cite)) > :is(.admonition-title,summary) + p { margin-top: .18rem; }
 html[data-notebook-theme="flatpaper"] .md-typeset .gfm-callout {
-    padding: .65rem .75rem;
-    border: 0;
+    padding: .5rem .65rem;
 }
-html[data-notebook-theme="flatpaper"] .md-typeset .gfm-callout-title { color: var(--fp-note-ink); margin: 0 0 .3rem; padding-right: 1.65rem; gap: .4rem; }
+html[data-notebook-theme="flatpaper"] .md-typeset .gfm-callout-title { color: var(--fp-note-ink); margin: 0 0 .25rem; gap: .35rem; font-size: .66rem; }
 html[data-notebook-theme="flatpaper"] .md-typeset .gfm-callout-title + p { margin-top: 0; }
-html[data-notebook-theme="flatpaper"] .md-typeset :is(.gfm-callout,.admonition)::after {
-    content: "";
-    position: absolute;
-    top: -.24rem;
-    right: .45rem;
-    width: 1.9rem;
-    height: .55rem;
-    background: var(--fp-note-tape) var(--fp-tape-stripes);
-    transform: rotate(4deg);
-    pointer-events: none;
+/* Let the paper panels carry the tape decoration; callouts stay calm and readable. */
+html[data-notebook-theme="flatpaper"] .md-typeset .gfm-callout-title svg {
+    width: .85rem;
+    height: .85rem;
 }
