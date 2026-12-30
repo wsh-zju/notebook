@@ -93,6 +93,7 @@
             control.append(select);
             header.querySelector("#notebook-theme-switcher").after(control);
         }
+        window.notebookFonts?.mount(header);
         updateButton();
         updateAccent();
         syncHeadingStyle();

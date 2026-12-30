@@ -1,0 +1,281 @@
+/* Pymdown / Material Markdown widgets. Keep native selection, collapse, anchor
+ * and download behavior. All styles use the same font and paper palette. */
+
+/* Tabs: derive the accent indicator from the checked radio, as Material does for the content. */
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set {
+    min-width: 0;
+    max-width: 100%;
+    border: 1px solid var(--fp-line);
+    border-radius: .3rem;
+    background: var(--fp-paper);
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-labels {
+    --md-default-fg-color: var(--fp-link-ink);
+    box-shadow: inset 0 -1px var(--fp-line);
+    background: var(--fp-warm);
+    border-radius: .3rem .3rem 0 0;
+    padding-inline: .25rem;
+}
+html.js[data-notebook-theme="flatpaper"] .md-typeset .tabbed-labels::before {
+    display: none;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-labels > label {
+    font-family: var(--md-text-font);
+    color: var(--fp-soft);
+    padding: .47rem .65rem;
+    font-size: .67rem;
+    line-height: 1.5;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(1):checked ~ .tabbed-labels > label:nth-child(1),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(2):checked ~ .tabbed-labels > label:nth-child(2),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(3):checked ~ .tabbed-labels > label:nth-child(3),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(4):checked ~ .tabbed-labels > label:nth-child(4),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(5):checked ~ .tabbed-labels > label:nth-child(5),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(6):checked ~ .tabbed-labels > label:nth-child(6),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(7):checked ~ .tabbed-labels > label:nth-child(7),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(8):checked ~ .tabbed-labels > label:nth-child(8),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(9):checked ~ .tabbed-labels > label:nth-child(9),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(10):checked ~ .tabbed-labels > label:nth-child(10),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(11):checked ~ .tabbed-labels > label:nth-child(11),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(12):checked ~ .tabbed-labels > label:nth-child(12),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(13):checked ~ .tabbed-labels > label:nth-child(13),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(14):checked ~ .tabbed-labels > label:nth-child(14),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(15):checked ~ .tabbed-labels > label:nth-child(15),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(16):checked ~ .tabbed-labels > label:nth-child(16),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(17):checked ~ .tabbed-labels > label:nth-child(17),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(18):checked ~ .tabbed-labels > label:nth-child(18),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(19):checked ~ .tabbed-labels > label:nth-child(19),
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-set > input:nth-child(20):checked ~ .tabbed-labels > label:nth-child(20) {
+    color: var(--fp-link-ink);
+    border-bottom-color: var(--fp-accent);
+    background: var(--fp-paper);
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-labels--linked > label {
+    padding: 0;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-labels--linked > label > a {
+    padding: .47rem .65rem;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-labels > label:hover {
+    color: var(--fp-link-ink);
+    background: color-mix(in srgb, var(--fp-accent-soft) 45%, var(--fp-warm));
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-content {
+    min-width: 0;
+    padding: .65rem .7rem;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-block > :first-child { margin-top: 0; }
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-block > :last-child { margin-bottom: 0; }
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-control {
+    height: 1.9rem;
+    background: linear-gradient(to right, var(--fp-warm) 65%, transparent);
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-control--next {
+    background: linear-gradient(to left, var(--fp-warm) 65%, transparent);
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-control .tabbed-button {
+    color: var(--fp-soft);
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-control .tabbed-button:hover {
+    background: var(--fp-accent-soft);
+    color: var(--fp-link-ink);
+}
+/* Avoid Material's edge-to-edge labels on mobiles so the strip stays in its panel. */
+html[data-notebook-theme="flatpaper"] .md-content__inner > .tabbed-set .tabbed-labels {
+    margin-inline: 0;
+    padding-inline: .25rem;
+    max-width: 100%;
+    scroll-padding-inline: .25rem;
+}
+html[data-notebook-theme="flatpaper"] .md-content__inner > .tabbed-set .tabbed-labels::after {
+    padding: 0;
+}
+html[data-notebook-theme="flatpaper"] .md-content__inner > .tabbed-set .tabbed-control {
+    margin-inline: 0;
+    padding-inline: 0;
+    width: 1.2rem;
+}
+
+/* Foldable notes retain semantic color; untyped details are neutral paper. */
+html[data-notebook-theme="flatpaper"] .md-typeset details:not([class]) {
+    background: var(--fp-paper);
+    color: var(--fp-ink);
+    border: 1px solid var(--fp-line);
+    border-radius: .3rem;
+    box-shadow: none;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset details:not([class]) > summary {
+    color: var(--fp-ink);
+    background: var(--fp-warm);
+    border-color: var(--fp-line);
+}
+html[data-notebook-theme="flatpaper"] .md-typeset details > summary {
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: background-color .15s;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset details > summary:hover {
+    background: color-mix(in srgb, var(--fp-note-bg, var(--fp-warm)) 85%, var(--fp-paper));
+}
+html[data-notebook-theme="flatpaper"] .md-typeset details[open] > summary {
+    border-bottom: 1px solid color-mix(in srgb, var(--fp-note-ink, var(--fp-muted)) 24%, transparent);
+    padding-bottom: .48rem;
+    margin-bottom: .45rem;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset details > summary::after {
+    color: var(--fp-note-ink, var(--fp-link-ink));
+    background-color: var(--fp-note-ink, var(--fp-link-ink));
+}
+html[data-notebook-theme="flatpaper"] .md-typeset details > summary:focus-visible {
+    outline: 2px solid var(--fp-accent-strong);
+    outline-offset: -2px;
+}
+
+/* Task lists are Markdown check states, not new interactive tasks. */
+html[data-notebook-theme="flatpaper"] .md-typeset .task-list-item {
+    padding-inline-start: .08rem;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .task-list-indicator::before {
+    box-sizing: border-box;
+    width: .88em;
+    height: .88em;
+    top: .42em;
+    border: 1px solid var(--fp-muted);
+    border-radius: .18em;
+    background: var(--fp-paper);
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset [type="checkbox"]:checked + .task-list-indicator::before {
+    content: "✓";
+    color: var(--fp-paper);
+    background: var(--fp-link-ink);
+    border-color: var(--fp-link-ink);
+    -webkit-mask-image: none;
+    mask-image: none;
+    font-weight: 700;
+    line-height: .82em;
+    text-align: center;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .task-list-control input[type="checkbox"] {
+    accent-color: var(--fp-accent);
+}
+
+/* Footnotes keep native backlinks and target anchors. */
+html[data-notebook-theme="flatpaper"] .md-typeset .footnote {
+    color: var(--fp-soft);
+    font-size: .62rem;
+    margin-top: 1.2rem;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .footnote > hr {
+    border-color: var(--fp-line);
+    border-style: solid;
+    border-width: 0 0 1px;
+    margin-bottom: .55rem;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .footnote-ref,
+html[data-notebook-theme="flatpaper"] .md-typeset .footnote-backref {
+    color: var(--fp-link-ink);
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .footnote > ol > li:target {
+    background: var(--fp-accent-soft);
+    border-radius: .16rem;
+}
+
+/* Document/file cards. Each file preserves its actual icon, metadata, and link. */
+html[data-notebook-theme="flatpaper"] body[data-md-color-scheme] .md-typeset .card.file-block {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: .5rem .65rem;
+    background: var(--fp-paper) !important;
+    border-radius: var(--fp-panel-radius);
+    padding: .65rem .75rem;
+    box-shadow: none;
+    margin-block: .65rem;
+}
+html[data-notebook-theme="flatpaper"] body[data-md-color-scheme] .md-typeset .card.file-block:hover {
+    background: var(--fp-warm) !important;
+    border-color: var(--fp-accent-muted) !important;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .card.file-block::before {
+    display: none;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .file-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-width: 1.85rem;
+    max-width: 2.6rem;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .file-icon img {
+    display: block;
+    max-width: 100%;
+    object-fit: contain;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .file-body {
+    flex: 1 1 10rem;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .file-title {
+    font-size: .73rem;
+    font-weight: 700;
+    color: var(--fp-ink);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .file-meta {
+    color: var(--fp-soft);
+    font-size: .6rem;
+    line-height: 1.6;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .down-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem;
+    flex: 0 0 auto;
+    color: var(--fp-link-ink);
+    background: var(--fp-accent-soft);
+    border: 1px solid var(--fp-accent-muted);
+    border-radius: .25rem;
+    padding: .3rem .48rem;
+    font-size: .64rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .down-button:is(:focus,:hover) {
+    background: var(--fp-paper);
+    border-color: var(--fp-link-ink);
+    color: var(--fp-link-ink) !important;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .down-button:focus-visible {
+    outline: 2px solid var(--fp-accent-strong);
+    outline-offset: 2px;
+}
+/* Preserve the dedicated study-card deck and its semantic colors. */
+html[data-notebook-theme="flatpaper"] .md-typeset .card-header {
+    font-family: var(--md-text-font);
+    padding: .65rem .85rem .35rem;
+    color: var(--fp-ink);
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .card-body {
+    padding: .45rem .85rem .75rem;
+}
+
+@media screen and (max-width: 44.984375em) {
+    html[data-notebook-theme="flatpaper"] .md-typeset .tabbed-content {
+        padding: .55rem .5rem;
+    }
+    html[data-notebook-theme="flatpaper"] .md-typeset .card.file-block {
+        padding: .55rem .6rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html[data-notebook-theme="flatpaper"] .md-typeset details > summary {
+        transition: none;
+    }
+}

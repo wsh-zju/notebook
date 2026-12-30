@@ -1,18 +1,16 @@
-/* Window-style code blocks. Reuse Pymdown's filename, line numbers, highlighted
- * tokens and Material's live copy/selection controls; never replace code nodes. */
+/* Quiet paper code blocks. Keep Pymdown filename, line numbers, highlighted
+ * tokens and Material's native copy/selection controls. */
 html[data-notebook-theme="flatpaper"] .md-typeset :is(.highlight,pre:has(> code):not(.highlight pre)) {
-    --fp-code-bar-height: 1.95rem;
+    --fp-code-bar-height: 1.45rem;
     --md-code-bg-color: var(--fp-paper);
     --md-code-bg-color--light: var(--fp-warm);
     --md-code-bg-color--lighter: var(--fp-paper);
-    --fp-code-lights: radial-gradient(circle, #d4716c 0 48%, transparent 51%), radial-gradient(circle, #f0bd4d 0 48%, transparent 51%), radial-gradient(circle, #6fa67c 0 48%, transparent 51%);
-    --fp-code-light-position: .62rem center, 1.11rem center, 1.60rem center;
     position: relative;
     margin: 1em 0;
     background: var(--fp-paper);
     border: 1px solid var(--fp-line);
     border-radius: 6px;
-    box-shadow: var(--fp-shadow);
+    box-shadow: none;
     min-width: 0;
 }
 html[data-notebook-theme="flatpaper"] .md-typeset .highlight > .highlighttable {
@@ -22,30 +20,26 @@ html[data-notebook-theme="flatpaper"] .md-typeset .highlight > .highlighttable {
     box-shadow: none;
     background: var(--fp-paper);
 }
-/* Header from native Pymdown auto_title, with a CSS-drawn decoration. */
+/* Header from native Pymdown auto_title; leave room for its toolbar. */
 html[data-notebook-theme="flatpaper"] .md-typeset .highlight span.filename,
 html[data-notebook-theme="flatpaper"] .md-typeset .highlight:not(:has(> .filename, > .highlighttable .filename))::before,
 html[data-notebook-theme="flatpaper"] .md-typeset pre:has(> code):not(.highlight pre)::before {
     display: flex;
     box-sizing: border-box;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: flex-start;
     height: var(--fp-code-bar-height);
     margin: 0;
-    padding: 0 2.4rem 0 2.35rem;
+    padding: 0 2.4rem 0 .6rem;
     overflow: hidden;
     white-space: nowrap;
     color: var(--fp-soft);
-    background-color: var(--fp-paper);
-    background-image: var(--fp-code-lights);
-    background-position: var(--fp-code-light-position);
-    background-size: .39rem .39rem;
-    background-repeat: no-repeat;
+    background-color: var(--fp-warm);
     border: 0;
     border-bottom: 1px solid var(--fp-line);
     border-radius: 5px 5px 0 0;
-    font-family: var(--md-text-font);
-    font-size: .67rem;
+    font-family: var(--md-code-font);
+    font-size: .58rem;
     font-weight: 500;
     line-height: 1.35;
 }
@@ -58,14 +52,14 @@ html[data-notebook-theme="flatpaper"] .md-typeset .highlight pre {
     margin: 0;
 }
 html[data-notebook-theme="flatpaper"] .md-typeset .highlight .md-code__nav {
-    top: calc(.18rem - var(--fp-code-bar-height));
+    top: calc(.07rem - var(--fp-code-bar-height));
     right: .3rem;
     z-index: 4;
     background: transparent;
     border: 0;
 }
 html[data-notebook-theme="flatpaper"] .md-typeset pre:has(> code):not(.highlight pre) .md-code__nav {
-    top: .18rem;
+    top: .07rem;
     right: .3rem;
     background: transparent;
 }
@@ -76,6 +70,7 @@ html[data-notebook-theme="flatpaper"] .md-typeset pre:has(> code):not(.highlight
     background: var(--fp-paper);
     color: var(--fp-ink);
     overflow: auto;
+    font-size: .63rem;
     border-radius: 0 0 5px 5px;
     line-height: 1.6;
 }
@@ -86,7 +81,23 @@ html[data-notebook-theme="flatpaper"] .md-typeset .highlighttable .linenos {
 }
 html[data-notebook-theme="flatpaper"] .md-typeset .highlighttable .linenodiv pre { color: var(--fp-muted); line-height: 1.6; }
 html[data-notebook-theme="flatpaper"] .md-typeset .highlighttable .linenodiv { box-shadow: -1px 0 var(--fp-line) inset; }
-/* Keep narrow screens inside the paper instead of Material's full-bleed block. */
+/* Keep blocks within the page paper, including Material's mobile full-bleed defaults. */
+html[data-notebook-theme="flatpaper"] .md-content__inner > :is(.highlight, pre:has(> code)) {
+    margin-inline: 0;
+    max-width: 100%;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .highlight > .highlighttable {
+    width: 100%;
+    max-width: 100%;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .highlighttable td.code {
+    width: 100%;
+    min-width: 0;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .highlighttable td.code > div {
+    min-width: 0;
+}
+
 @media screen and (max-width: 44.984375em) {
     html[data-notebook-theme="flatpaper"] .md-content__inner > .highlight { margin-inline: 0; }
 }

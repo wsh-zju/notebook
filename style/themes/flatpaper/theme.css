@@ -3,13 +3,17 @@
  * The existing MyTheme styles supply the shared notebook layout and widgets.
  * Every override is scoped to FlatPaper; no Material palette or layout replacement.
  */
-@import url('https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap');
 @import url('./light.css');
 @import url('./dark.css');
 @import url('./accents.css');
 @import url('./components.css');
 @import url('./tape.css');
+@import url('./navigation.css');
 @import url('./home.css');
 @import url('./typography.css');
 @import url('./code.css');
 @import url('./callouts.css');
+@import url('./reading.css');
+@import url('./search.css');
+@import url('./index.css');
+@import url('./widgets.css');

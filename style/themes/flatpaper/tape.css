@@ -4,8 +4,7 @@ html[data-notebook-theme="flatpaper"] :is(.hero-header,.home-card,.card,.md-cont
     position: relative;
 }
 html[data-notebook-theme="flatpaper"] .home-card { overflow: visible; }
-html[data-notebook-theme="flatpaper"] :is(.hero-header,.home-card,.card,.md-content__inner)::before,
-html[data-notebook-theme="flatpaper"] .md-header::after {
+html[data-notebook-theme="flatpaper"] :is(.hero-header,.home-card,.card,.md-content__inner)::before {
     content: "";
     position: absolute;
     top: -.38rem;
@@ -19,17 +18,11 @@ html[data-notebook-theme="flatpaper"] .md-header::after {
     filter: saturate(.88);
     transform: rotate(5deg);
 }
-/* The fixed header starts at the viewport edge, so its tape sits just inside it. */
-html[data-notebook-theme="flatpaper"] .md-header::after {
-    top: 0;
-    left: 25%;
-    right: auto;
-    width: 2.6rem;
-    height: .48rem;
-    transform: translateX(-50%) rotate(2deg);
-}
 html[data-notebook-theme="flatpaper"] .md-content__inner::before {
-    right: 17%;
+    top: -.28rem;
+    right: 1.35rem;
+    width: 2.25rem;
+    height: .65rem;
     background-color: var(--fp-tape-pink);
     transform: rotate(-2deg);
 }
@@ -72,38 +65,5 @@ html[data-notebook-theme="flatpaper"] .index-item-wrapper::before {
     transform: rotate(3deg);
     pointer-events: none;
     z-index: 2;
-}
-/* Keep Material's scroll/positioning behavior, decorate desktop navigation sheets. */
-@media screen and (min-width: 76.25em) {
-    html[data-notebook-theme="flatpaper"] .md-sidebar__inner {
-        position: relative;
-        padding-top: .75rem;
-        background: var(--fp-paper);
-        border-radius: 4px;
-        box-shadow: var(--fp-shadow);
-    }
-    html[data-notebook-theme="flatpaper"] .md-sidebar__inner::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 50%;
-        width: 2.5rem;
-        height: .65rem;
-        background: var(--fp-tape-blue) var(--fp-tape-stripes);
-        transform: translateX(-50%) rotate(-3deg);
-        pointer-events: none;
-        z-index: 2;
-    }
-    html[data-notebook-theme="flatpaper"] .md-sidebar--secondary .md-sidebar__inner::before { background-color: var(--fp-tape-pink); transform: translateX(-50%) rotate(4deg); }
-}
-/* Active/hovered top navigation looks like the original tinted tape marker. */
-html[data-notebook-theme="flatpaper"] .md-tabs__link:is(.md-tabs__link--active,:hover),
-html[data-notebook-theme="flatpaper"] .md-tabs__item--active .md-tabs__link {
-    background-color: var(--fp-accent-soft);
-    background-image: var(--fp-nav-stripes);
-    border-radius: 2px 5px 3px 4px;
-    outline: .15rem solid var(--fp-accent-soft);
-    color: var(--fp-accent-strong);
-    opacity: 1;
 }
 html[data-notebook-theme="flatpaper"] .enter-btn { background-image: var(--fp-nav-stripes); }

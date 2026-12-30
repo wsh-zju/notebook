@@ -1,0 +1,103 @@
+/* Technical notes: shared surfaces, spacing and restrained accent details.
+ * No changes to Markdown content, images, diagrams, or Material controls. */
+html[data-notebook-theme="flatpaper"] .md-content__inner:not(:has(> .notebook-home)) {
+    font-size: .72rem;
+    line-height: 1.78;
+}
+html[data-notebook-theme="flatpaper"] .md-content__inner:not(:has(> .notebook-home)) > :is(p,ul,ol) {
+    margin-block: .65em;
+}
+html[data-notebook-theme="flatpaper"] .md-content__inner:not(:has(> .notebook-home)) > p {
+    overflow-wrap: anywhere;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset :not(pre) > code {
+    color: var(--fp-link-ink);
+    background: var(--fp-warm);
+    border: 1px solid var(--fp-line);
+    border-radius: .15rem;
+    padding: .06em .22em;
+    overflow-wrap: anywhere;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset blockquote {
+    border-inline-start: .12rem solid var(--fp-accent-muted);
+    border-radius: 0 .22rem .22rem 0;
+    padding: .45rem .65rem;
+    background: var(--fp-warm);
+}
+html[data-notebook-theme="flatpaper"] .md-typeset :is(figure,figcaption) { max-width: 100%; }
+html[data-notebook-theme="flatpaper"] .md-typeset figcaption {
+    font-size: .62rem;
+    color: var(--fp-soft);
+}
+html[data-notebook-theme="flatpaper"] .md-content__inner img:not(.emojione,.twemoji,.gemoji,.fp-home-avatar,.slide-logo) {
+    max-width: 100%;
+    height: auto;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .arithmatex,
+html[data-notebook-theme="flatpaper"] .md-typeset mjx-container[display="true"] {
+    max-width: 100%;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset div.arithmatex,
+html[data-notebook-theme="flatpaper"] .md-typeset mjx-container[display="true"] {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset mark:not([class]) {
+    color: inherit;
+    background: var(--fp-accent-soft);
+    border-radius: .1rem;
+}
+
+/* Data tables: natural wrapping; minimum column widths retain wide-table scrolling. */
+html[data-notebook-theme="flatpaper"] .md-typeset table:not(.highlighttable,.riscv-table) {
+    max-width: 100%;
+    white-space: normal;
+    border: 1px solid var(--fp-line);
+    border-radius: .3rem;
+    background: var(--fp-paper);
+    font-size: .65rem;
+    line-height: 1.55;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset table:not(.highlighttable,.riscv-table) :is(th,td) {
+    padding: .43rem .55rem;
+    border-color: var(--fp-line);
+    vertical-align: top;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset table:not(.highlighttable,.riscv-table) th {
+    background: var(--fp-warm);
+    color: var(--fp-ink);
+    font-weight: 700;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset table:not(.highlighttable,.riscv-table) tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--fp-warm) 43%, var(--fp-paper));
+}
+html[data-notebook-theme="flatpaper"] .md-typeset table:not(.highlighttable,.riscv-table) tbody tr:hover {
+    background: color-mix(in srgb, var(--fp-accent-soft) 30%, var(--fp-paper));
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .md-typeset__scrollwrap {
+    margin-inline: 0;
+    max-width: 100%;
+}
+html[data-notebook-theme="flatpaper"] .md-typeset .md-typeset__table {
+    padding-inline: 0;
+    max-width: 100%;
+}
+/* Page footer uses the same paper palette. */
+html[data-notebook-theme="flatpaper"] .md-footer__link { color: var(--fp-ink); }
+html[data-notebook-theme="flatpaper"] .md-footer__link:hover { color: var(--fp-link-ink); }
+
+@media screen and (max-width: 44.984375em) {
+    html[data-notebook-theme="flatpaper"] .md-content__inner:not(:has(> .notebook-home)) {
+        font-size: .78rem;
+    }
+    html[data-notebook-theme="flatpaper"] .md-content__inner:not(:has(> .notebook-home)) > h1 {
+        font-size: 1.28rem;
+    }
+    html[data-notebook-theme="flatpaper"] .md-content__inner:not(:has(> .notebook-home)) > h2 {
+        font-size: 1.08rem;
+    }
+    html[data-notebook-theme="flatpaper"] .md-content__inner::before {
+        width: 1.65rem;
+        height: .48rem;
+    }
+}
