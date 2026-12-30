@@ -23,7 +23,7 @@
     {% if page.url == "" or page.url == "index.html" %}
         <style>
         /* 隐藏内容区的重复标题 */
-        .md-content__inner h1:not(.hero-header h1) { display: none !important; }
+        .md-content__inner h1:not(.hero-header h1):not(.fp-home-welcome h1) { display: none !important; }
         .md-content__inner {
             padding-top: 0 !important;
         } 
@@ -57,16 +57,28 @@
 {% block content %}
     {# 首页的大标题部分：使用 page.url == "" 来精准判断首页 #}
     {% if page.url == "" or page.url == "index.html" %}
-        <div class="hero-header">
-            <div class="hero-title-group">
-                <h1>ヾ(＠^∇^＠)ノ</h1>
-                <p>Welcome to Lucy Wisteria's Notebook!</p>
+        <div class="notebook-home">
+            <div class="mytheme-home-hero">
+                <div class="hero-header">
+                    <div class="hero-title-group">
+                        <h1>ヾ(＠^∇^＠)ノ</h1>
+                        <p>Welcome to Lucy Wisteria's Notebook!</p>
+                    </div>
+                    {% include "home_static.html" %}
+                </div>
             </div>
-            {% include "home_static.html" %}
+            {% include "themes/flatpaper/home_profile.html" %}
+            <div class="notebook-home-main">
+                {% include "themes/flatpaper/home_welcome.html" %}
+                <div class="notebook-home-directory">
+                    <h2 class="fp-home-directory-title"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> 笔记分类</h2>
+                    {{ super() }}
+                </div>
+            </div>
         </div>
+    {% else %}
+        {{ super() }}
     {% endif %}
-        
-    {{ super() }}
 
     {% if page.meta and page.meta.comment %}
         <script src="https://giscus.app/client.js"

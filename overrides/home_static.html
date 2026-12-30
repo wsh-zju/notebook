@@ -124,7 +124,10 @@ function updateTime() {
     var d = Math.floor(diff / (24 * 3600 * 1000));
     var h = Math.floor(diff / (3600 * 1000) % 24);
     var m = Math.floor(diff / (60 * 1000) % 60);
-    document.getElementById("web-time-display").innerHTML = (y > 0 ? y + "年 " : "") + d + "天 " + h + "时 " + m + "分";
+    var targets = document.querySelectorAll("#web-time-display, [data-notebook-uptime]");
+    if (!targets.length) return;
+    var duration = (y > 0 ? y + "年 " : "") + d + "天 " + h + "时 " + m + "分";
+    targets.forEach(function (target) { target.textContent = duration; });
     setTimeout(updateTime, 60000);
 }
 updateTime();

@@ -1,0 +1,17 @@
+<aside class="fp-home-profile fp-home-paper" aria-label="站点信息">
+    <img class="fp-home-avatar" src="{{ config.theme.logo | url }}" alt="{{ config.site_author | e }}" width="100" height="100">
+    <div class="fp-home-author">{{ config.site_author }}</div>
+    <p class="fp-home-role">Computer Sciences &amp; Engineering</p>
+    <p class="fp-home-bio">记录课程、科研与技术实践。</p>
+    <dl class="fp-home-stats" aria-label="站点统计">
+        <div><dt>页面</dt><dd>{{ pages | length }}</dd></div>
+        <div><dt>字数</dt><dd>{{ words }}</dd></div>
+        <div><dt>代码行</dt><dd>{{ codes }}</dd></div>
+    </dl>
+    <nav class="fp-home-links" aria-label="相关链接">
+        <a href="{{ config.repo_url }}"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
+        <a href="https://wsh-zju.github.io/blog/"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Blog</span></a>
+        <a href="{{ 'weixin/' | url }}"><i class="fa-brands fa-weixin" aria-hidden="true"></i><span>公众号</span></a>
+    </nav>
+    <div class="fp-home-uptime">已运行 <span data-notebook-uptime>—</span></div>
+</aside>
